@@ -231,6 +231,13 @@ label.falta input { border-color: var(--rojo); background: var(--rojo-claro); }
 .catalogo th small { font-weight: 400; text-transform: none; letter-spacing: 0; }
 
 /* Cotizador de envios */
+.envios-cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
+.envios-cabecera h2 { margin: 0; }
+.modo-envio { width: 300px; max-width: 100%; }
+@media (max-width: 560px) { .modo-envio { width: 100%; } }
+.domicilio-pallet { margin: 10px 0 0; font-size: 13px; color: var(--suave); }
+.domicilio-pallet.si { color: var(--verde-osc); font-weight: 600; }
+.codigo-flecha { margin: 4px 0 0; font-size: 11px; color: var(--suave); }
 .envios .buscador { font-size: 16px; padding: 12px 14px; margin-bottom: 16px; }
 .notas-envio { margin: 0; padding-left: 18px; color: var(--suave); display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
 .destinos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
