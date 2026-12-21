@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { PRODUCTOS, ALIAS_FAMILIA, FAMILIAS, productoPorId, etiquetaProducto, unidadesDe } from '../data/catalogo.js'
+import { PRODUCTOS, ALIAS_FAMILIA, FAMILIAS, productoPorId, etiquetaProducto, unidadesDe, estaRetirado } from '../data/catalogo.js'
 import { extraerApodo } from '../lib/interpretar.js'
 import { fecha } from '../lib/formato.js'
 
 const SelectorProducto = ({ valor, onCambiar }) => (
   <select value={valor} onChange={(e) => onCambiar(e.target.value)}>
+    {estaRetirado(productoPorId(valor)) && <option value={valor}>{etiquetaProducto(productoPorId(valor))} (ya no se vende)</option>}
     {PRODUCTOS.map((p) => <option key={p.id} value={p.id}>{etiquetaProducto(p)}</option>)}
   </select>
 )
