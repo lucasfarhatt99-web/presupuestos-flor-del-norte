@@ -1,4 +1,4 @@
-import { LISTAS, CONDICIONES, FAMILIAS, VIGENCIA_LISTAS, tieneSabores } from '../data/catalogo.js'
+import { LISTAS, CONDICIONES, FAMILIAS, tieneSabores } from '../data/catalogo.js'
 import { calcular, moneda, fecha, sumarDias, numeroComprobante, plural } from '../lib/formato.js'
 
 // Hoja A4 del presupuesto. Se imprime / guarda como PDF con window.print().
@@ -98,7 +98,7 @@ export default function DocumentoPresupuesto({ presupuesto, empresa }) {
             ? <li>Precios unitarios sin IVA. El total incluye IVA {String(ivaPct).replace('.', ',')}%.</li>
             : empresa.leyendaIva && <li>{empresa.leyendaIva}</li>}
           <li>{empresa.condiciones}</li>
-          <li>Precios de {LISTAS[lista].nombre}, vigencia {VIGENCIA_LISTAS}.
+          <li>Precios de {LISTAS[lista].nombre}, vigencia {LISTAS[lista].vigencia}.
             {familias.length > 0 && ' Volúmenes de aplicación: ' + familias.map((f) => `${FAMILIAS[f]} ${CONDICIONES[lista][f].toLowerCase()}`).join('; ') + '.'}
           </li>
         </ul>
