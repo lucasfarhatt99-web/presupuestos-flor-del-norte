@@ -1,4 +1,4 @@
-import { PRODUCTOS, LISTAS, CONDICIONES, FAMILIAS, VIGENCIA_LISTAS, SABORES_ALMOHADAS } from '../data/catalogo.js'
+import { PRODUCTOS, LISTAS, CONDICIONES, FAMILIAS, SABORES_ALMOHADAS } from '../data/catalogo.js'
 import { moneda } from '../lib/formato.js'
 
 const listas = Object.values(LISTAS)
@@ -11,7 +11,7 @@ export default function Catalogo() {
 
   return (
     <section className="panel catalogo">
-      <p className="nota">Listas de precios vigentes: {VIGENCIA_LISTAS}. El precio por caja es el precio por bolsa por la cantidad de bolsas de la caja. Sabores de almohadas en paquete: {SABORES_ALMOHADAS.join(', ')}.</p>
+      <p className="nota">Vigencia: {listas.map((l) => `${corto(l)} ${l.vigencia}`).join(', ')}. El precio por caja es el precio por bolsa por la cantidad de bolsas de la caja. Sabores de almohadas en paquete: {SABORES_ALMOHADAS.join(', ')}.</p>
 
       <h2>Paquetes</h2>
       <div className="tabla-scroll">

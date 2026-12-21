@@ -86,7 +86,7 @@ label input, label select, label .segmentado { color: var(--texto); font-size: 1
 .segmentado button + button { border-left: 1px solid var(--borde); }
 /* El selector de lista necesita lugar para tres botones */
 .campo-lista { grid-column: span 2; }
-@media (max-width: 560px) { .campo-lista { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .campo-lista { grid-column: 1 / -1; } .campo-lista .segmentado button { flex: 1 1 auto; } }
 .segmentado button.activo { background: var(--verde); color: #fff; font-weight: 600; }
 
 .tabla-scroll { overflow-x: auto; }
