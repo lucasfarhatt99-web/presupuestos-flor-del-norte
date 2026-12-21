@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { PRODUCTOS, LISTAS, SABORES_ALMOHADAS, productoPorId, etiquetaProducto, etiquetaLinea, tieneSabores, unidadesDe, precioDe } from '../data/catalogo.js'
+import { PRODUCTOS, LISTAS, SABORES_ALMOHADAS, productoPorId, etiquetaProducto, etiquetaLinea, tieneSabores, unidadesDe, precioDe, estaRetirado } from '../data/catalogo.js'
 import { interpretarMensaje, MENSAJE_EJEMPLO as EJEMPLO } from '../lib/interpretar.js'
 import { calcular, moneda, numeroComprobante, nombreArchivoPdf, ALICUOTAS_IVA } from '../lib/formato.js'
 import DocumentoPresupuesto from './DocumentoPresupuesto.jsx'
@@ -149,6 +149,7 @@ export default function NuevoPresupuesto({ presupuesto, onCambiar, onGuardar, em
                       <td>
                         <select value={l.productoId ?? ''} onChange={(e) => cambiarProducto(n, e.target.value)}>
                           {!l.productoId && <option value="">Elegir producto...</option>}
+                          {estaRetirado(producto) && <option value={producto.id}>{etiquetaProducto(producto)} (ya no se vende)</option>}
                           {sugeridos.length > 0 && (
                             <optgroup label="Sugeridos">{sugeridos.map((p) => <option key={p.id} value={p.id}>{etiquetaProducto(p)}</option>)}</optgroup>
                           )}
