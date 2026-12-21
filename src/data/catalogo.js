@@ -48,8 +48,9 @@ export const PRODUCTOS = [
   granel('mi-st-5k', 'Maíz Inflado con Stevia', 'maiz', '5 kg', 50, [17500, 19000, 22500], { claves: ['stevia'] }),
   granel('mi-st-1k', 'Maíz Inflado con Stevia', 'maiz', '1 kg', 150, [3500, 3800, 4500], { claves: ['stevia'] }),
   granel('av-inst-30k', 'Avena Instantánea', 'avena', '30 kg', 25, [51600, 58900, 66300], { claves: ['instantanea'] }),
-  // Premium sigue en precio de octubre: la lista de diciembre trae "3 kg a $4.600", a confirmar (parece precio por kilo)
-  granel('copos-3500', 'Copos de Maíz', 'copos', '3,5 kg', 150, [15050, 16450, 19600]),
+  // Premium (dic-26) trae bolsa de 3 kg a $4.600 el kilo; Mayorista y Trade (oct-26) siguen con la de 3,5 kg
+  granel('copos-3k', 'Copos de Maíz', 'copos', '3 kg', 150, [13800, null, null]),
+  granel('copos-3500', 'Copos de Maíz', 'copos', '3,5 kg', 150, [null, 16450, 19600]),
   granel('trigo-sd-5k', 'Trigo Inflado Super Dulce', 'trigo', '5 kg', 50, [19000, 20500, 24500]),
   granel('trigo-sd-1k', 'Trigo Inflado Super Dulce', 'trigo', '1 kg', 150, [3800, 4100, 4900]),
   granel('tost-500', 'Tostadas de Arroz', 'tostadas', '500 g', 200, [2600, 2800, 3200]),
